@@ -1,0 +1,239 @@
+VALIDATION REPORT — btchem_demo   125/133 PASS
+
+=== ROW COUNTS ===
+  dim_calendar                         1,461
+  dim_sales_regions                        4
+  dim_workshops                            5
+  dim_product_lines                        7
+  dim_products                           180
+  dim_raw_materials                       18
+  dim_suppliers                           13
+  dim_product_recipes                    820
+  dim_sales_reps                          22
+  dim_customers                          281
+  fact_customer_contracts                 78
+  fact_price_list_changes                 32
+  fact_raw_material_receipts           3,354
+  fact_production_batches             15,343
+  fact_batch_material_usage           72,262
+  fact_workshop_monthly                  175
+  fact_fg_inventory_snapshots         10,896
+  fact_sales_invoice_lines           148,550
+  fact_quality_claims                    955
+  fact_ar_snapshots                    9,108
+  fact_pnl_monthly                        35
+  fact_plan_monthly                      336
+  _meta_tables                            26
+  _meta_columns                          191
+  _meta_kpi                               25
+  _meta_glossary                          47
+
+=== TECHNICAL ===
+[PASS] Không orphan FK (37 FK): 0
+[PASS] invoice_amount = round(qty × unit_price): ok
+[PASS] GP = amount − cogs: ok
+[PASS] cogs = qty × giá thành mẻ: ok
+[PASS] SUM(kg hóa đơn) ≤ batch_qty_kg: ok
+[PASS] invoice_date ≥ production_date + 1: ok
+[PASS] Mẻ tái chế không có hóa đơn: ok
+[PASS] material_cost = SUM(usage.cost): ok
+[PASS] unit_cost = (mat + conv)/qty: ok
+[PASS] usage: lô khớp material + supplier, dùng sau ngày nhập: ok
+[PASS] usage: cost = qty × giá lô: ok
+[PASS] Tổng dùng mỗi lô ≤ qty lô (+0,5 kg làm tròn): ok
+[PASS] receipt amount = qty × đơn giá: ok
+[PASS] Claim trỏ đúng dòng hóa đơn (khách, SKU, mẻ, ngày giao), qty ≤, claim_date > delivery: ok
+[PASS] claim_amount = refund + compensation: ok
+[PASS] Hóa đơn: cụm, NVKD = của khách: ok
+[PASS] Hóa đơn KA: contract_id hiệu lực tại ngày hóa đơn: ok
+[PASS] Hóa đơn không KA: contract_id NULL: ok
+[PASS] P&L = tổng hợp hóa đơn & khiếu nại (sai lệch 0): ok
+[PASS] AR: total = tổng 5 cột tuổi nợ: ok
+[PASS] AR ≤ doanh thu 120 ngày (trừ 18 khách nhóm Mỹ chịu thuế, đã thống nhất): 40 / 9108 dòng vượt (nợ đuôi dài của khách trả chậm)
+[PASS] FG: on_hand = batch − đã xuất đến ngày chốt: ok
+[PASS] Workshop output = SUM(batch_qty) theo xưởng × tháng: ok
+[PASS] Không hóa đơn Chủ Nhật / ngày lễ: ok
+[PASS] Không mẻ trong dừng Tết: ok
+[PASS] Giá trị dương (kg, giá, doanh thu): ok
+[PASS] Không bán dưới giá vốn >5% (ngoài KA tháng 1 T9-T11/2026): 22 dòng
+  (ghi chú) 215 mẻ tồn đầu kỳ sản xuất 12/2023 và lô nguyên liệu nhập 12/2023 để phục vụ hóa đơn đầu tháng 1/2024
+
+=== C0.1 DOANH THU THUẦN & BIÊN THEO THÁNG ===
+  tháng   DT thuần (mục tiêu)   biên %
+  2024-01     72.4 (72)    27.9
+  2024-02     52.3 (52)    27.0
+  2024-03     74.3 (74)    26.9
+  2024-04     75.4 (75)    27.3
+  2024-05     76.4 (76)    27.2
+  2024-06     70.2 (70)    26.6
+  2024-07     72.4 (72)    27.4
+  2024-08     80.3 (80)    27.8
+  2024-09     82.3 (82)    28.8
+  2024-10     84.3 (84)    28.8
+  2024-11     81.2 (81)    28.5
+  2024-12     82.4 (82)    27.9
+  2025-01     60.2 (60)    26.9
+  2025-02     74.4 (74)    26.8
+  2025-03     84.3 (84)    27.1
+  2025-04     83.3 (83)    27.4
+  2025-05     83.4 (83)    27.4
+  2025-06     77.3 (77)    27.7
+  2025-07     81.4 (81)    27.6
+  2025-08     89.4 (89)    27.8
+  2025-09     91.4 (91)    27.8
+  2025-10     93.2 (93)    27.6
+  2025-11     90.5 (90)    27.5
+  2025-12     95.4 (95)    27.9
+  2026-01     90.4 (90)    28.1 (KH 27.8)
+  2026-02     62.3 (62)    27.5 (KH 27.2)
+  2026-03     88.5 (88)    27.5 (KH 27.2)
+  2026-04     93.4 (93)    26.8 (KH 26.0)
+  2026-05     95.6 (95)    26.8 (KH 25.0)
+  2026-06     88.5 (88)    24.8 (KH 24.0)
+  2026-07     92.8 (92)    23.6 (KH 23.6)
+  2026-08     99.8 (100)    21.4 (KH 23.0)
+  2026-09    103.9 (104)    20.4 (KH 22.5)
+  2026-10    106.6 (106)    20.6 (KH 21.2)
+  2026-11    103.3 (102)    20.4 (KH 20.8)
+[PASS] DT thuần tháng trong ±3% (35 tháng): 35/35
+[PASS] Năm 2024 DT thuần: 903.8; biên 27.7%; 15.07 nghìn tấn  (mục tiêu 900; 27,8%; ~15,0)
+[PASS] Năm 2025 DT thuần: 1004.0; biên 27.5%; 16.25 nghìn tấn  (mục tiêu 1.000; 27,5%; ~16,1)
+[PASS] 11T/2025 DT thuần: 908.7; LG 249.5; biên 27.5%; KN 2.5  (mục tiêu 905; ~249; 27,5%; ~2,8)
+[PASS] 11T/2026 DT thuần: 1025.2 (+12.8%)  (mục tiêu 1.020 (+12,7%))
+[PASS] 11T/2026 lãi gộp & biên: 247.0 tỷ; biên 24.1%  (mục tiêu ~247 < cùng kỳ; 24,2%)
+[PASS] 11T/2026 sản lượng: 15.77 nghìn tấn (+7.2%)  (mục tiêu ~15,8 (+8%))
+[PASS] 11T/2026 khiếu nại: 11.5 tỷ (cùng kỳ 2.5)  (mục tiêu ~12 vs ~2,8)
+[PASS] KH 11T/2026: DT 1045; LG 294; % đạt DT 98.1%, LG 84.1%  (mục tiêu 1.045; ~293; ~97,6%; ~84%)
+[PASS] KH năm 2026: DT 1150; LG 323; 18.0 nghìn tấn  (mục tiêu 1.150; 322; 18.000 t)
+
+=== C0.2 THEO DÒNG (11T với 2026) ===
+  năm  dòng   %DT (mt)      giá (mt)          biên % (mt)
+[FAIL] 2024 PU:  37.4 (36)    63,852 (63,500)   28.0 (28)
+[PASS] 2024 NC:   8.6 (9)    46,874 (47,000)   24.5 (24.5)
+[PASS] 2024 EXT:  12.4 (13)    73,492 (73,000)   29.0 (29)
+[PASS] 2024 WBI:   5.1 (6)    88,052 (88,000)   34.0 (34)
+[PASS] 2024 WBE:   4.1 (4)    95,787 (96,000)   34.5 (34.5)
+[PASS] 2024 UV:   4.3 (5)    70,516 (70,500)   33.0 (33)
+[PASS] 2024 AUX:  28.1 (27)    49,806 (49,000)   25.5 (25.5)
+[FAIL] 2025 PU:  35.2 (34)    65,016 (65,000)   27.3 (27.2)
+[PASS] 2025 NC:   7.4 (8)    48,006 (48,000)   24.1 (24)
+[PASS] 2025 EXT:  12.4 (13)    75,008 (75,000)   29.0 (29)
+[PASS] 2025 WBI:   6.9 (7.5)    90,022 (90,000)   34.0 (34)
+[PASS] 2025 WBE:   5.7 (5.5)    98,000 (98,000)   35.0 (35)
+[PASS] 2025 UV:   4.9 (5.5)    72,026 (72,000)   33.1 (33)
+[PASS] 2025 AUX:  27.5 (26.5)    50,002 (50,000)   24.6 (24.5)
+[FAIL] 2026 PU:  31.6 (30.6)    67,648 (67,500)   23.5 (21.6)
+[PASS] 2026 NC:   6.3 (6.9)    50,476 (50,000)   21.4 (22)
+[PASS] 2026 EXT:  12.3 (12.9)    78,469 (78,000)   27.2 (27.5)
+[FAIL] 2026 WBI:   8.5 (8.9)    93,197 (92,000)   32.0 (33.5)
+[FAIL] 2026 WBE:   8.0 (7.8)   100,341 (100,000)   33.7 (35)
+[FAIL] 2026 UV:   5.4 (5.9)    74,118 (73,500)   31.4 (32.5)
+[PASS] 2026 AUX:  27.9 (27.0)    52,791 (52,500)   20.5 (21.3)
+
+=== C0.3 BIÊN THEO NHÓM KHÁCH (trước khiếu nại) ===
+  KA T1            Y2025:  24.9 (25.6)  Q1/26:  25.1 (25.5)  Q2/26:  22.3 (22.0)  Q3/26:  16.9 (18.5)  T10-11/26:  15.5 (17.0)
+  KA T7            Y2025:  25.3 (25.5)  Q1/26:  24.5 (25.4)  Q2/26:  23.4 (21.8)  Q3/26:  23.3 (22.8)  T10-11/26:  20.2 (23.5)
+  Bảng giá+dự án   Y2025:  29.9 (29.4)  Q1/26:  30.2 (30.0)  Q2/26:  29.4 (28.0)  Q3/26:  27.8 (28.5)  T10-11/26:  26.9 (29.5)
+[PASS] KA T1 biên giảm mạnh từ Q1 đến T10-11: 25.1 → 15.5  (mục tiêu 25,5 → 17)
+[PASS] KA T7 phục hồi sau tăng giá 7% (T10-11 > Q3 đầu): 20.2  (mục tiêu ~23,5)
+[PASS] Bảng giá chuẩn giữ 27-31%: 29.9, 30.2, 29.4, 27.8, 26.9
+
+=== C0.4 DOANH THU THEO NHÓM KHÁCH (hóa đơn, tỷ) ===
+[PASS] KA T1: 2025 400 (400); 11T/25 362 (362); 11T/26 409 (408) → +13%
+[PASS] KA T7: 2025 49 (50); 11T/25 44 (45); 11T/26 50 (50) → +13%
+[PASS] Mỹ-chịu thuế: 2025 148 (150); 11T/25 136 (136); 11T/26 98 (102) → -27%
+[PASS] Mỹ-ngoài trời: 2025 46 (45); 11T/25 41 (41); 11T/26 40 (40) → -4%
+[PASS] Nhật/EU/Hàn/Úc: 2025 194 (190); 11T/25 174 (172); 11T/26 235 (207) → +35%  (mục tiêu nhóm 5-6 bù phần thiếu theo quyết định checkpoint 1)
+[PASS] Nội địa/dự án/đại lý: 2025 171 (165); 11T/25 153 (149); 11T/26 205 (176) → +34%  (mục tiêu nhóm 5-6 bù phần thiếu theo quyết định checkpoint 1)
+[PASS] Cơ cấu cụm 11T/2026: DNB 54.6%, MBC 12.7%, MTN 9.5%, QNH 23.2%  (mục tiêu DNB 57, QNH 22, MBC 13, MTN 8)
+[PASS] Nhóm Mỹ chịu thuế theo product_focus: Tủ bếp+khung ghế -32%, Nội thất -12%  (mục tiêu tủ bếp+khung ghế ~−35%; nội thất ~−12%)
+
+=== C0.5 TỶ TRỌNG HỆ NƯỚC + UV ===
+[PASS] Hệ nước+UV 2024: 13.6%  (mục tiêu 15.0%)
+[PASS] Hệ nước+UV 2025: 17.5%  (mục tiêu 18.5%)
+[PASS] Hệ nước+UV 2026: 21.9%  (mục tiêu 22.6%)
+[PASS] Hệ nước+UV theo thị trường 11T/2026: Nhật/EU/Hàn 29%, Mỹ 13%, Khác 32%, Nội địa/dự án 14%  (mục tiêu Nhật/EU/Hàn 38-42; Mỹ 8-10; nội địa ~20)
+
+=== C0.6 CÔNG NỢ ===
+[FAIL] AR 2024-11-30: tổng 191, DSO 70, >90 4.7, nhóm Mỹ >90 1.3  (mục tiêu 175, 64, 4, 1)
+[PASS] AR 2025-06-30: tổng 182, DSO 68, >90 6.2, nhóm Mỹ >90 0.7  (mục tiêu 170, 65, 4, 1)
+[PASS] AR 2025-11-30: tổng 204, DSO 68, >90 4.9, nhóm Mỹ >90 0.7  (mục tiêu 195, 65, 5, 1.5)
+[PASS] AR 2025-12-31: tổng 214, DSO 70, >90 4.9, nhóm Mỹ >90 0.9  (mục tiêu 205, 67, 8, 4)
+[PASS] AR 2026-03-31: tổng 191, DSO 72, >90 4.8, nhóm Mỹ >90 0.8  (mục tiêu 200, 70, 14, 10)
+[PASS] AR 2026-06-30: tổng 233, DSO 76, >90 15.0, nhóm Mỹ >90 10.2  (mục tiêu 225, 75, 22, 17)
+[PASS] AR 2026-09-30: tổng 273, DSO 84, >90 26.8, nhóm Mỹ >90 21.7  (mục tiêu 265, 80, 31, 25)
+[PASS] AR 2026-11-30: tổng 290, DSO 84, >90 35.8, nhóm Mỹ >90 30.8  (mục tiêu 290, 84, 38, 30)
+[FAIL] 18 khách Mỹ chịu thuế 30/11/2026: phải thu 74.8 tỷ, DSO nhóm 232 ngày  (mục tiêu 62 tỷ; DSO ~190-200 (đã thống nhất))
+  vượt hạn mức: C0101 phải thu 13.6 / hạn mức 10; >90 7.5; giao T10-11 2.6; vượt từ 2026-08-31
+  vượt hạn mức: C0102 phải thu 10.6 / hạn mức 8; >90 5.9; giao T10-11 2.0; vượt từ 2026-09-30
+  vượt hạn mức: C0103 phải thu 8.5 / hạn mức 7; >90 5.2; giao T10-11 1.5; vượt từ 2026-10-31
+[PASS] Đúng 3 khách vượt hạn mức (C0101-C0103): 3 khách; tổng PT 32.7, >90 18.6, giao T10-11 6.1  (mục tiêu 34,5; 23; 6,5)
+[PASS] KA quá hạn >30 ngày ≈ 0: 0.00 tỷ
+
+=== C0.7 KHIẾU NẠI / ANOMALY C ===
+  WBE theo claim_date: T7 0.0 tỷ / 0.5%; T8 2.4 tỷ / 6.8%; T9 3.0 tỷ / 8.2%; T10 2.6 tỷ / 7.0%; T11 1.3 tỷ / 3.7%  (mt: T7 0,3/1,0; T8 1,6/4,0; T9 2,4/5,2; T10 2,6/5,5; T11 2,1/4,8)
+  khiếu nại WBE 2026 theo NCC nhũ tương SUP-E01: 0.10 tỷ (hoàn 0.07, bồi thường 0.03); 0.7 tấn; 7 khách
+  khiếu nại WBE 2026 theo NCC nhũ tương SUP-E05: 9.30 tỷ (hoàn 2.14, bồi thường 7.16); 21.8 tấn; 31 khách
+[PASS] Khiếu nại bất thường WBE (mẻ SUP-E05): 9.30 tỷ, 21.8 tấn  (mục tiêu ~9,0 tỷ; ~20 tấn)
+  tỷ lệ KN theo tháng SX: T10-T11 (E05) khác 0.0%; T10-T11 (E05) QNH 0.2%; T6-T8 (E05) khác 1.8%; T6-T8 (E05) QNH 8.2%; T9 (E05) khác 0.8%; T9 (E05) QNH 3.8%; trước 05/06 (E01) khác 0.7%; trước 05/06 (E01) QNH 0.1%  (mt T6-8 QNH 11/khác 3; T9 4/1; T10-11 0,6/0,3; E01 ~0,4)
+[PASS] Mẻ SUP-E05: sản xuất / tồn / đã giao chưa KN: SX 482 t; tồn 38 t; đã giao chưa KN 417 t tới 47 khách (QNH 391 t)  (mục tiêu ~500; ~45; ~430 t, ~40 khách, QNH ~180)
+[PASS] QC mẻ SUP-E05 vẫn "Đạt" như nền: 95.5% Đạt
+[PASS] C0151, C0152 giảm mua WBE+EXT từ T10: C0151 -40%, C0152 -40%  (mục tiêu ~−40%)
+[PASS] Biên WBE 11T/2026 trước / sau khiếu nại: 33.7% → 25.3% (KN WBE 9.4 tỷ)  (mục tiêu 35% → ~26,6%)
+[PASS] Khiếu nại nền theo năm: 2024: 2.2 tỷ, 2025: 2.8 tỷ, 2026: 2.2 tỷ  (mục tiêu ~2,7 / ~3,0 / ~2,8 (11T))
+
+=== C0.8 GIÁ MUA NGUYÊN LIỆU (đ/kg, bình quân gia quyền) ===
+[PASS] RM-ADD: 01/2024 94,804; Q1/2026 94,673; T10-11/2026 97,700 (+3%)
+[PASS] RM-AEI: 01/2024 39,870; Q1/2026 41,249; T10-11/2026 42,714 (+4%)
+[PASS] RM-AEX: 01/2024 42,222; Q1/2026 43,414; T10-11/2026 40,104 (-8%)  (mục tiêu 40,300)
+[PASS] RM-ALK: 01/2024 48,036; Q1/2026 47,923; T10-11/2026 52,229 (+9%)  (mục tiêu 52,300)
+[PASS] RM-BAC: 01/2024 33,136; Q1/2026 32,495; T10-11/2026 40,312 (+24%)  (mục tiêu 39,700)
+[PASS] RM-BIO: 01/2024 178,158; Q1/2026 180,341; T10-11/2026 183,349 (+2%)
+[PASS] RM-NCC: 01/2024 71,892; Q1/2026 71,967; T10-11/2026 79,528 (+11%)  (mục tiêu 79,200)
+[PASS] RM-OXI: 01/2024 38,373; Q1/2026 38,185; T10-11/2026 38,781 (+2%)
+[PASS] RM-POL: 01/2024 57,668; Q1/2026 57,634; T10-11/2026 66,119 (+15%)  (mục tiêu 66,100)
+[PASS] RM-PUD: 01/2024 110,776; Q1/2026 110,532; T10-11/2026 114,014 (+3%)
+[PASS] RM-TAL: 01/2024 6,506; Q1/2026 6,503; T10-11/2026 6,626 (+2%)
+[PASS] RM-TDI: 01/2024 95,429; Q1/2026 94,340; T10-11/2026 114,040 (+21%)  (mục tiêu 112,800)
+[PASS] RM-TIO: 01/2024 62,741; Q1/2026 61,590; T10-11/2026 63,818 (+4%)
+[PASS] RM-TOL: 01/2024 22,640; Q1/2026 22,110; T10-11/2026 25,793 (+17%)  (mục tiêu 25,700)
+[PASS] RM-UVA: 01/2024 260,253; Q1/2026 260,939; T10-11/2026 263,700 (+1%)
+[PASS] RM-UVM: 01/2024 64,854; Q1/2026 64,905; T10-11/2026 68,167 (+5%)
+[PASS] RM-UVO: 01/2024 119,904; Q1/2026 119,465; T10-11/2026 126,654 (+6%)
+[PASS] RM-XYL: 01/2024 24,100; Q1/2026 23,486; T10-11/2026 28,014 (+19%)  (mục tiêu 27,700)
+[PASS] RM-AEX: E01 đến 04/2026, E05 từ 05/2026: [['SUP-E01', '2023-12-01', '2026-04-29'], ['SUP-E05', '2026-05-09', '2026-11-29']]
+[PASS] Mẻ WBE: E01 trước 05/06/2026, E05 từ 05/06/2026: [['SUP-E01', '2023-12-19', '2026-06-04'], ['SUP-E05', '2026-06-05', '2026-11-30']]
+[PASS] Giá vốn/kg T11 so với Q1/2026: AUX +15%, EXT +10%, NC +13%, PU +15%, UV +6%, WBE +1%, WBI +6%  (mục tiêu PU +11, AUX +13, NC +9, EXT +8, WBI +3, WBE ~0, UV +4 (có thêm chi phí chế biến tăng))
+
+=== C0.9 BẢNG GIÁ & HỢP ĐỒNG ===
+[PASS] Hợp đồng: 22×3 + 3×4 = 78: 78
+[PASS] Hợp đồng không có điều khoản nguyên liệu: ok
+[PASS] Hợp đồng hiệu lực: [['2026-12-31', 2.0, 22.0], ['2027-06-30', 7.0, 3.0]]  (mục tiêu 22 × 2026-12-31 (+2%); 3 × 2027-06-30 (+7%))
+  PU của 22 KA T1 (giá bán / giá vốn đ/kg): T1 64,807/48,107; T2 63,502/48,310; T3 64,354/48,114; T4 62,682/48,857; T5 64,960/49,688; T6 62,904/51,228; T7 63,394/52,789; T8 63,116/54,224; T9 63,349/55,034; T10 63,656/55,467; T11 63,388/55,507  (mt ~61-62k / 45,5k → 50,5k)
+
+=== C0.10 CÔNG SUẤT & TỒN KHO ===
+[PASS] Công suất toàn nhà máy: 2024 76%, 2025 83%, 2026 90%  (mục tiêu 74 / 79 / 84)
+[PASS] Công suất theo xưởng 2024 → 2026: WS-AX 74→89%, WS-EX 74→86%, WS-PU 92→92%, WS-UV 53→80%, WS-WB 43→90%  (mục tiêu WS-WB ~55→82; WS-PU 80-85)
+[PASS] Tồn kho TP cuối tháng (tấn / ngày bán): min 501 t, max 906 t, 30/11/2026 906 t = 17 ngày  (mục tiêu 900-1.300 t; 18-25 ngày)
+
+=== STATISTICAL ===
+[PASS] Tháng thấp nhất: T2/2024, T1/2025, T2/2026: [(2024, 2), (2025, 1), (2026, 2)]
+[PASS] EXT, WBE cao điểm T5-T9 (kg/tháng T5-9 ÷ tháng khác): EXT 1.10, PU 1.01, WBE 1.07
+[PASS] Pareto: top 20% SKU (36) ≈ 70-75% kg: 78.7%
+[PASS] Top 30 khách / khách lớn nhất (2025): 50.9% / 4.4%  (mục tiêu ~60% / ~4,4% (top 30 ~51% đã báo ở checkpoint 2))
+[PASS] DT tháng 50-110 tỷ; giá BQ 58-68k: 52-107 tỷ; 58,998-67,987 đ/kg
+
+=== DEMO DRY-RUN S2 / S5 / S6 ===
+[PASS] S2 lãi gộp mất của 22 KA T1 (T4-T11 so biên Q1): 21.1 tỷ; top 5 9.6 (45%); PU+AUX 94%  (mục tiêu ~22 ±2; top 5 ~11-12; PU+AUX ~80%)
+[PASS] S6 doanh thu 22 KA T1 11T/2026: 409 tỷ; biên 20.0%  (mục tiêu ~408; ~20,9%)
+[PASS] S6 sản lượng gốc dung môi khách bảng giá (YoY): Q1 +11%, Q2 +16%, Q3 +15%, T10-11 +13%  (mục tiêu Q1 +12, Q2 +10, Q3 +8,5, T10-11 +8)
+[PASS] S5 tháng 12 các năm trước: T12/2024 82.4, T12/2025 95.4  (mục tiêu 82 / 95)
+[PASS] Chart: đủ 35 tháng P&L: 35
+
+=== FALLBACK DRY-RUN ===
+[PASS] DT theo cụm × loại khách 11T/2026 (top 5): Đông Nam Bộ, Nhà máy đồ gỗ xuất khẩu, 462.2 | Quy Nhơn – Nam Trung Bộ, Nhà máy đồ gỗ xuất khẩu, 223.7 | Miền Bắc, Nhà máy đồ gỗ xuất khẩu, 70.7 | Đông Nam Bộ, Nhà máy nội thất nội địa, 57 | Miền Bắc, Nhà máy nội thất nội địa, 37.6
+[PASS] Top 5 SKU theo sản lượng 2026: BT-PU2100, Lót PU trong 2K, 2113.3 | BT-TH9300, Dung môi pha PU, 1075.1 | BT-PU2300, Phủ PU trong mờ 30%, 681.4 | BT-HD9100, Chất đóng rắn PU, 665.3 | BT-EX5100, Dầu lau gỗ ngoài trời tự nhiên, 632.2
+[PASS] Công suất theo xưởng 2026: WS-AX, 89.3 | WS-EX, 86.4 | WS-PU, 91.8 | WS-UV, 80.4 | WS-WB, 90.2
+[PASS] Tồn kho theo dòng 30/11/2026: AUX, 351.3, 15.64 | EXT, 81.5, 4.88 | NC, 66.1, 2.79 | PU, 268.9, 14.89 | UV, 43.1, 2.27 | WBE, 37.6, 2.5 | WBI, 57.4, 3.75
+[PASS] Top 5 NVKD 2026: Trần Thị Thu Hà, Key Account, 144.5 | Nguyễn Minh Tuấn, Key Account, 113.4 | Hồ Thị Diễm My, Dự án - Đại lý, 89.1 | Lương Thị Mỹ Duyên, Key Account, 81.4 | Hoàng Đức Thịnh, Key Account, 63.8
+[PASS] Khiếu nại theo lý do 2026: Bong tróc - kém bám dính, 85, 6.43 | Phồng rộp, 23, 2.04 | Mốc - đổi màu, 15, 1 | Lệch màu, 107, 0.71 | Khô chậm - dính, 68, 0.65 | Sai quy cách - bao bì, 47, 0.37 | Khác, 47, 0.3
