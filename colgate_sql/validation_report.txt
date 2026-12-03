@@ -1,0 +1,407 @@
+VALIDATION REPORT — colgate_demo   88/100 PASS   (chạy 2026-12-03)
+
+=== ROW COUNTS ===
+  _meta_columns                           202
+  _meta_glossary                           42
+  _meta_kpi                                18
+  _meta_tables                             25
+  bridge_promotion_products               527
+  dim_calendar                          1,126
+  dim_channels                              5
+  dim_competitor_brands                     5
+  dim_customers                            87
+  dim_price_change_events                   3
+  dim_production_lines                     10
+  dim_products                             92
+  dim_promotions                           60
+  dim_regions                               4
+  dim_sales_areas                          18
+  fact_distributor_inventory          437,680
+  fact_ecom_daily                     149,008
+  fact_fx_rates                           730
+  fact_off_invoice_spend                7,311
+  fact_price_list                         548
+  fact_production                       1,680
+  fact_retail_audit                     2,304
+  fact_sales_invoices                 555,872
+  fact_sales_targets                    2,232
+  fact_secondary_sales                697,525
+
+=== KIỂM TRA KỸ THUẬT ===
+  [PASS] FK orphan (40 khóa ngoại): thực tế 0 | mục tiêu 0
+  [PASS] net = gross − trade − promo (lệch tối đa, VND): thực tế 0.0 | mục tiêu ≤ 1
+  [PASS] gross = quantity × list_price (lệch tối đa, VND): thực tế 0.0 | mục tiêu ≤ 1
+  [PASS] ECOM daily net = hóa đơn ECOM theo ngày×sàn×SKU (lệch tối đa): thực tế 0.0 | mục tiêu ≤ 1
+  [PASS] Tổng ECOM daily = tổng hóa đơn ECOM (chênh, VND): thực tế 0.0 | mục tiêu ≤ 1
+  [PASS] Tồn kho NPP âm (số dòng): thực tế 0.0 | mục tiêu 0
+  [PASS] days_of_stock đúng công thức (lệch tối đa): thực tế 0.05 | mục tiêu ≤ 0,1 (làm tròn)
+  [PASS] Tồn kho chỉ có NPP (dòng không phải GT): thực tế 0.0 | mục tiêu 0
+  [PASS] value_share mỗi ô cộng = 100 (lệch tối đa): thực tế 0.0 | mục tiêu ±0,1
+  [PASS] quantity ≤ 0 (số dòng hóa đơn + sell-out + TMĐT): thực tế 0.0 | mục tiêu 0
+  [PASS] Giá niêm yết kem đánh răng nội địa ngoài 10.000–80.000đ (số dòng giá): thực tế 0.0 | mục tiêu 0
+  [PASS] Giá niêm yết bàn chải nội địa ngoài 10.000–160.000đ (số dòng giá): thực tế 0.0 | mục tiêu 0
+  [PASS] list_price trên hóa đơn khớp bảng giá hiệu lực (dòng lệch): thực tế 0.0 | mục tiêu 0
+  [PASS] Ngày thiếu dữ liệu TMĐT (sàn × ngày): thực tế 0.0 | mục tiêu 0
+  [PASS] Ngày trống GT/MT/PHARMA ngoài Chủ Nhật và tuần Tết: thực tế 0.0 | mục tiêu 0
+  [PASS] Chuỗi MT × tháng không có doanh thu (trừ BHX Miền Bắc): thực tế 0.0 | mục tiêu 0
+  [PASS] Bách Hóa Xanh có hóa đơn Miền Bắc (dòng): thực tế 0.0 | mục tiêu 0
+
+=== CALIBRATE (sai số cho phép ±1,5% trừ khi ghi khác) ===
+  [PASS] Doanh thu thuần nội địa 2025 (tỷ): thực tế 1459.3 | mục tiêu 1.450
+  [PASS] Doanh thu thuần xuất khẩu 2025 (tỷ): thực tế 1450.2 | mục tiêu 1.450
+  [PASS] Doanh thu thuần nội địa 11T/2025 (tỷ): thực tế 1311.92 | mục tiêu ≈1.320
+  [PASS] Doanh thu thuần nội địa 11T/2026 (tỷ): thực tế 1401.46 | mục tiêu ≈1.410
+  [PASS] Tăng trưởng nội địa 11T/2026 YoY (%): thực tế 6.83 | mục tiêu +6,8
+  [PASS] Xuất khẩu 11T/2026 YoY (%): thực tế 3.09 | mục tiêu +3,1
+  [PASS] Doanh thu thuần nội địa T12/2024 (tỷ): thực tế 139.98 | mục tiêu ≈140
+  [PASS] GM% nội địa 11T/2025: thực tế 46.0 | mục tiêu 46,0
+  [PASS] GM% nội địa 11T/2026: thực tế 44.93 | mục tiêu 44,8
+  [PASS] GM% xuất khẩu 2025: thực tế 12.0 | mục tiêu 11–13
+
+=== THỐNG KÊ ===
+  Doanh thu hóa đơn nội địa theo tháng (tỷ): 24-12:159 25-01:148 25-02:88 25-03:125 25-04:124 25-05:129 25-06:126 25-07:134 25-08:141 25-09:145 25-10:138 25-11:132 25-12:165 26-01:195 26-02:99 26-03:117 26-04:127 26-05:129 26-06:134 26-07:142 26-08:153 26-09:162 26-10:143 26-11:140
+  [PASS] Đỉnh trước Tết 2025 (T12/2024 + T1/2025 so với bình quân tháng): thực tế 1.12 | mục tiêu > 1
+  [PASS] Đỉnh trước Tết 2026 (T1/2026 so với bình quân tháng): thực tế 1.42 | mục tiêu > 1
+  [PASS] Đáy tháng Tết (T2/2025, T2/2026 so với bình quân): thực tế 0.68 | mục tiêu < 1
+  [PASS] Doanh thu GT/MT/PHARMA tuần Tết (tỷ): thực tế 0.0 | mục tiêu ≈ 0
+  [PASS] Pareto: top 20% SKU nội địa (% doanh thu 2025): thực tế 77.54 | mục tiêu 75–82
+  Cơ cấu ngành hàng nội địa 2025 (%): Kem đánh răng 70.3, Bàn chải 20.3, Nước súc miệng 5.2, Chăm sóc cá nhân 4.2  (brief 72/20/4/4)
+  Cơ cấu kênh nội địa 2025 (%): GT 54.9, MT 22.9, ECOM 14.2, PHARMA 8.0  (brief GT 55, MT 23, ECOM 14, PHARMA 8)
+
+=== S1 — Tổng quan 11 tháng ===
+  [PASS] Kế hoạch nội địa 11T/2026 (tỷ): thực tế 1452.0 | mục tiêu ≈1.452
+  [PASS] Thực hiện so với kế hoạch 11T (%): thực tế -3.48 | mục tiêu −2,9
+  [PASS] Optic White doanh thu hóa đơn 11T YoY (%): thực tế 19.72 | mục tiêu ≈ +18
+  [PASS] ECOM doanh thu thuần 11T YoY (%): thực tế 38.03 | mục tiêu +38 (±3)
+
+=== S2 — Tăng giá tháng 4 (A1) ===
+  [PASS] Core sản lượng GT ĐNB+TNB T4–T11 YoY (%): thực tế -10.73 | mục tiêu −11 (±1,5)
+  [PASS] Core sản lượng GT MB+MTR T4–T11 YoY (%): thực tế -4.18 | mục tiêu −4 (±1,5)
+  [PASS] Core sản lượng MT T4–T11 YoY (%): thực tế -2.31 | mục tiêu −2 (±1,5)
+  [PASS] Core sản lượng ECOM T4–T11 YoY (%): thực tế -3.01 | mục tiêu −3 (±2)
+  [PASS] Core doanh thu hóa đơn GT miền Nam T4–T11 YoY (%): thực tế -4.91 | mục tiêu ≈ −6
+  [PASS] Giá thực thu Core T4–T11 YoY (%): thực tế 5.33 | mục tiêu +5,1 (±0,5)
+  [FAIL] Optic White sản lượng T4–T11 YoY (%): thực tế 16.82 | mục tiêu +7 (±2) — xung đột với S1 "+18% doanh thu"
+  [PASS] Elasticity Core GT miền Nam (YoY đơn giản): thực tế -1.65 | mục tiêu ≈ −1,6
+  [PASS] Price index Core Colgate/P-S 2025: thực tế 96.61 | mục tiêu ≈97
+  [PASS] Price index Core T6–T11/2026: thực tế 102.35 | mục tiêu ≈103
+  [PASS] Value share Colgate toàn quốc 2025 (%): thực tế 28.85 | mục tiêu 28,5
+  [PASS] Value share Colgate toàn quốc T9–T11/2026 (%): thực tế 27.16 | mục tiêu 27,1
+  [PASS] Value share Colgate GT miền Nam 2025 (%): thực tế 25.99 | mục tiêu 26,0
+  [PASS] Value share Colgate GT miền Nam T8–T11/2026 (%): thực tế 22.83 | mục tiêu 22,8
+  [PASS] Share Colgate MT + GT MB/MTR giảm (điểm, T9–T11/2026 vs 2025): thực tế 0.53 | mục tiêu ≤ 0,6
+  [PASS] P/S Core giá/100g T9–T11/2026 so với 2025 (%): thực tế 0.63 | mục tiêu ≈ +0,5 (P/S giữ giá)
+  [PASS] Retail audit Colgate 2025 / sell-out GT+MT × RRP (%): thực tế 97.47 | mục tiêu 100 (±5)
+  [FAIL] Thị trường kem đánh răng 2025 (tỷ, retail audit): thực tế 4592.12 | mục tiêu ≈5.300
+
+=== S3 — Hiệu quả khuyến mại (A2) ===
+  [FAIL] MaxFresh GT sell-in Q3/2026 YoY (%): thực tế 37.48 | mục tiêu +42 (±3)
+  [FAIL] MaxFresh GT secondary Q3/2026 YoY (%): thực tế 6.5 | mục tiêu +4 (±2)
+  [FAIL] MaxFresh GT sell-in T10–T11/2026 YoY (%): thực tế -43.71 | mục tiêu −28 (±3)
+  [FAIL] GT toàn bộ sell-in Q3/2026 YoY (%): thực tế -0.65 | mục tiêu +14 (±2)
+  [PASS] GT toàn bộ sell-in T10–T11/2026 YoY (%): thực tế -10.04 | mục tiêu −9 (±2)
+  [PASS] Days of stock MaxFresh 230g/180g (SKU chương trình) toàn GT cuối T6/2026: thực tế 21.29 | mục tiêu 18
+  [PASS] Days of stock MaxFresh 230g/180g toàn GT cuối T9/2026: thực tế 41.29 | mục tiêu 41
+  [PASS] Days of stock MaxFresh 230g/180g toàn GT cuối T11/2026: thực tế 33.17 | mục tiêu 30
+  [PASS] 8 NPP tồn MaxFresh cao nhất cuối T9 — days of stock thấp nhất trong nhóm: thực tế 58.08 | mục tiêu 55–62
+    Vùng của 8 NPP: TNB, DNB, MTR, TNB, DNB, MTR, TNB, TNB (brief: 4 TNB, 2 MTR, 2 DNB)
+  [PASS] Days of stock NPP mọi SKU (cuối quý, ngoài A2) — min: thực tế 16.73 | mục tiêu 16–22
+  [PASS] Days of stock NPP mọi SKU (cuối quý, ngoài A2) — max: thực tế 23.57 | mục tiêu 16–22
+  [PASS] Chi phí PRM-2026-GT-07 (tỷ): thực tế 38.0 | mục tiêu 38 (±1)
+  [FAIL] ROI PRM-2026-GT-07: thực tế -0.9 | mục tiêu ≈ −0,7 (−0,6..−0,8)
+  [PASS] Uplift sell-out PRM-2026-MT-08 (%): thực tế 31.82 | mục tiêu +31 (±4)
+  [PASS] ROI PRM-2026-MT-08: thực tế 1.64 | mục tiêu +1,8 (±0,3)
+  [PASS] ROI PRM-2026-ALL-08 (Kids): thực tế 1.4 | mục tiêu +1,4 (±0,3)
+  [PASS] ROI PRM-2025-GT-07: thực tế 0.3 | mục tiêu ≈ +0,3
+  [PASS] ROI trung vị các chương trình thường (GT/MT/PHARMA): thực tế 0.36 | mục tiêu ≈ +0,5
+    ROI các chương trình 2026 (chi phí tỷ / uplift % / ROI): PRM-2026-GT-07: 38.0 / 28 / -0.9; PRM-2026-TET: 15.1 / 20 / -0.35; PRM-2026-EC-10: 3.0 / 233 / 0.28; PRM-2026-EC-09: 2.8 / 294 / 0.34; PRM-2026-EC-11: 2.6 / 204 / 0.39; PRM-2026-ALL-08: 1.1 / 69 / 1.4; PRM-2026-GT-05n: 0.9 / 13 / 0.31; PRM-2026-EC-06: 0.7 / 42 / -0.23; PRM-2026-MT-08: 0.7 / 32 / 1.64; PRM-2026-GT-04m: 0.5 / 28 / 0.38; PRM-2026-EC-03: 0.5 / 36 / -0.22; PRM-2026-GT-05o: 0.4 / 8 / 0.1; PRM-2026-GT-10r: 0.2 / 7 / 1.2; PRM-2026-PH-09f: 0.2 / 14 / 0.31; PRM-2026-PH-02d: 0.1 / 11 / 0.72; PRM-2026-GT-08q: 0.1 / 37 / 0.03; PRM-2026-GT-03l: 0.1 / 9 / 0.29; PRM-2026-MT-04m: 0.0 / 25 / 0.84; PRM-2026-MT-06p: 0.0 / 16 / 0.02; PRM-2026-MT-05o: 0.0 / 15 / 1.11; PRM-2026-GT-06p: 0.0 / 29 / 0.57; PRM-2026-MT-05n: 0.0 / 36 / -0.13; PRM-2026-MT-10q: 0.0 / 8 / 1.12; PRM-2026-GT-03k: 0.0 / 8 / 0.43; PRM-2026-MT-10r: 0.0 / 6 / 0.13; PRM-2026-PH-06e: 0.0 / 14 / -0.27; PRM-2026-MT-03l: 0.0 / 6 / 0.35
+
+=== S4 — Thương mại điện tử (A3) ===
+  [FAIL] ECOM GMV 11T YoY (%): thực tế 46.2 | mục tiêu +55 (±5)
+  [PASS] Tỷ trọng ECOM trong doanh thu thuần nội địa 2025 (%): thực tế 14.24 | mục tiêu 14
+  [PASS] Tỷ trọng ECOM 11T/2026 (%): thực tế 18.09 | mục tiêu 18
+  [FAIL] Gross-to-net ECOM 2025 (%): thực tế 31.87 | mục tiêu 35 — đã chọn giữ giá 42k → GTN thấp hơn
+  [FAIL] Gross-to-net ECOM 11T/2026 (%): thực tế 35.54 | mục tiêu 41 — đã chọn giữ giá 42k → GTN thấp hơn
+  [PASS] Gross-to-net MT 11T/2026 (%): thực tế 24.0 | mục tiêu 24 (±1)
+  [PASS] Gross-to-net GT 11T/2026 (%): thực tế 18.8 | mục tiêu 18 (±1) — gồm A2 ~38 tỷ
+  [PASS] Gross-to-net PHARMA 11T/2026 (%): thực tế 15.0 | mục tiêu 15 (±1)
+  [PASS] Contribution margin ECOM 2026 (%): thực tế 9.5 | mục tiêu 9 (±2)
+  [FAIL] Contribution margin MT 2026 (%): thực tế 43.38 | mục tiêu 21 (±2) — schema không có chi phí PG/merchandising
+  [FAIL] Contribution margin GT 2026 (%): thực tế 41.6 | mục tiêu ≈24
+  [PASS] Giá thực thu OW 100g Shopee ngày 9.9/10.10/11.11 (đ, có VAT): thực tế 41756.0 | mục tiêu ≈42.000
+  [PASS] Giá kệ OW 100g Co.op T9–T11 (đ, có VAT): thực tế 50900.0 | mục tiêu ≈51.000
+  [PASS] Sell-out OW Co.op+WinMart T1–T8/2026 YoY (%): thực tế 11.04 | mục tiêu +12
+  [PASS] Sell-out OW Co.op+WinMart T9–T11/2026 YoY (%): thực tế -8.4 | mục tiêu −9 (±2)
+  [PASS] Tỷ trọng ngày mega sale ±1 trong doanh thu ECOM T9–T11/2025 (%): thực tế 20.89 | mục tiêu 22
+  [PASS] Tỷ trọng ngày mega sale ±1 trong doanh thu ECOM T9–T11/2026 (%): thực tế 34.94 | mục tiêu 34 (±3)
+  [PASS] Chi phí PRM-2026-EC-09 (tỷ): thực tế 2.83 | mục tiêu 3–5
+  [PASS] Chi phí PRM-2026-EC-10 (tỷ): thực tế 3.0 | mục tiêu 3–5
+  [PASS] Chi phí PRM-2026-EC-11 (tỷ): thực tế 2.58 | mục tiêu 3–5
+
+=== S5/S6 — Kế hoạch 2027 ===
+  [PASS] KH 2025 nội địa (tỷ): thực tế 1480.0 | mục tiêu 1.480
+  [PASS] KH 2026 nội địa (tỷ): thực tế 1595.0 | mục tiêu 1.595
+  [PASS] Ước cả năm 2026 nội địa (11T thực tế + T12 KH × tỷ lệ đạt, tỷ): thực tế 1539.49 | mục tiêu ≈1.560
+  [PASS] KH 2027 sơ bộ nội địa (tỷ): thực tế 1647.25 | mục tiêu ≈1.669 (= ước 2026 × 1,07)
+  [PASS] KH 2027 sơ bộ / ước 2026: thực tế 1.07 | mục tiêu 1,07
+    Kế hoạch xuất khẩu (tỷ): KH 2025 1446, KH 2026 1494, KH 2027 sơ bộ 1536
+
+=== FALLBACK ===
+  [PASS] Utilization nhà máy bình quân 2025 — kem đánh răng (%): thực tế 77.91 | mục tiêu 72–85
+  [PASS] Utilization nhà máy bình quân 2025 — bàn chải (%): thực tế 78.05 | mục tiêu 72–85
+  [PASS] Utilization kem đánh răng Q3/2026 > Q2/2026: thực tế 10.13 | mục tiêu > 0
+
+=== DEMO SCENARIO DRY-RUN (kết quả truy vấn trong 05_validation_queries.sql) ===
+-- S1: Doanh thu thuần nội địa 11T 2026 vs 2025 theo kênh
+   2025 | ECOM | 183.7 | 52.2
+   2026 | ECOM | 253.6 | 49.4
+   2025 | GT | 721.4 | 43.5
+   2026 | GT | 724 | 42.2
+   2025 | MT | 301.8 | 44.3
+   2026 | MT | 314.1 | 43.5
+   2025 | PHARMA | 105 | 57.5
+   2026 | PHARMA | 109.8 | 56.5
+-- S1: Kế hoạch nội địa 11T 2026
+   1452
+-- S2: Volume Core kem đánh răng T4–T11 YoY theo kênh × vùng
+   ECOM | Đông Nam Bộ | 569565 | 521256 | -8.5
+   ECOM | Miền Bắc | 409926 | 403722 | -1.5
+   ECOM | Miền Trung | 149048 | 148974 | 0.0
+   ECOM | Tây Nam Bộ | 129285 | 145983 | 12.9
+   GT | Đông Nam Bộ | 4576968 | 4098384 | -10.5
+   GT | Miền Bắc | 3654216 | 3518472 | -3.7
+   GT | Miền Trung | 1810992 | 1718232 | -5.1
+   GT | Tây Nam Bộ | 2040504 | 1809240 | -11.3
+   MT | Đông Nam Bộ | 1810200 | 1763472 | -2.6
+   MT | Miền Bắc | 871632 | 852144 | -2.2
+   MT | Miền Trung | 509136 | 500616 | -1.7
+   MT | Tây Nam Bộ | 520008 | 509040 | -2.1
+-- S2: Price index & share Colgate GT miền Nam theo tháng
+   2024-12-01 | 94.4 | 25.8
+   2025-01-01 | 94.4 | 26.1
+   2025-02-01 | 94.4 | 26.0
+   2025-03-01 | 97.2 | 26.0
+   2025-04-01 | 97.1 | 26.1
+   2025-05-01 | 97.1 | 26.1
+   2025-06-01 | 97.0 | 26.0
+   2025-07-01 | 97.0 | 25.9
+   2025-08-01 | 96.9 | 26.0
+   2025-09-01 | 96.9 | 25.8
+   2025-10-01 | 96.9 | 26.1
+   2025-11-01 | 96.8 | 26.0
+   2025-12-01 | 96.8 | 25.9
+   2026-01-01 | 96.7 | 26.0
+   2026-02-01 | 96.7 | 26.0
+   2026-03-01 | 96.7 | 26.2
+   2026-04-01 | 102.4 | 25.1
+   2026-05-01 | 102.4 | 24.4
+   2026-06-01 | 102.3 | 24.0
+   2026-07-01 | 102.3 | 23.3
+   2026-08-01 | 102.3 | 22.7
+   2026-09-01 | 102.2 | 23.0
+   2026-10-01 | 102.2 | 22.8
+   2026-11-01 | 102.1 | 22.9
+-- S3: MaxFresh GT — sell-in vs secondary theo tháng
+   2024-12 | 590616 | 633739
+   2025-01 | 561192 | 468073
+   2025-02 | 292632 | 332088
+   2025-03 | 393240 | 454085
+   2025-04 | 384168 | 360038
+   2025-05 | 401952 | 364450
+   2025-06 | 400440 | 466340
+   2025-07 | 424632 | 386359
+   2025-08 | 431184 | 405951
+   2025-09 | 437352 | 485844
+   2025-10 | 429840 | 381022
+   2025-11 | 418008 | 417125
+   2025-12 | 564816 | 624871
+   2026-01 | 740640 | 563040
+   2026-02 | 323664 | 338335
+   2026-03 | 364416 | 457932
+   2026-04 | 365568 | 347810
+   2026-05 | 344736 | 336070
+   2026-06 | 359640 | 427858
+   2026-07 | 552744 | 407412
+   2026-08 | 581376 | 538356
+   2026-09 | 643680 | 414373
+   2026-10 | 234624 | 335767
+   2026-11 | 242592 | 374920
+-- S3: Top NPP tồn kho MaxFresh cuối T9/2026
+   Công ty TNHH TM DV Hoàng Gia (Sóc Trăng) | Tây Nam Bộ | 65.6
+   Công ty CP Thương mại Toàn Thắng (TP.HCM) | Đông Nam Bộ | 64.4
+   Công ty CP Thương mại Đông Dương (Bạc Liêu) | Tây Nam Bộ | 64.0
+   Công ty TNHH TM Vạn Lợi (Quy Nhơn) | Miền Trung | 63.6
+   Công ty TNHH Phân phối Bình Minh (TP.HCM) | Đông Nam Bộ | 63.3
+   Công ty TNHH Tân Thịnh (Quảng Ngãi) | Miền Trung | 62.6
+   Công ty TNHH TM Phong Phú (An Giang) | Tây Nam Bộ | 60.2
+   Công ty CP Phân phối Cửu Long Xanh (Vĩnh Long) | Tây Nam Bộ | 59.6
+   Công ty TNHH Phân phối Sông Hàn (Tây Ninh) | Đông Nam Bộ | 46.2
+   Công ty TNHH Long Thịnh (Biên Hòa) | Đông Nam Bộ | 45.1
+-- S3: Chi phí từng chương trình 2026
+   PRM-2026-GT-07 | Mua 2 MaxFresh 230g tặng 1 bàn chải Colgate | 38 | 36
+   PRM-2026-EC-10 | Mega sale 10.10 — Colgate giảm sâu + voucher | 3 | 3.15
+   PRM-2026-EC-09 | Mega sale 9.9 — Colgate giảm sâu + voucher | 2.83 | 2.91
+   PRM-2026-EC-11 | Mega sale 11.11 — Colgate giảm sâu + voucher | 2.58 | 2.36
+   PRM-2026-ALL-08 | Colgate Kids back-to-school: mua kem tặng bàn chải Kids | 1.12 | 1.01
+   PRM-2026-GT-05n | Mua 3 thùng Extra Clean vỉ 3 chiết khấu thêm 3% (2026) | 0.91 | 0.88
+   PRM-2026-EC-06 | Sale 6.6 — Colgate voucher sàn | 0.69 | 0.71
+   PRM-2026-MT-08 | Optic White giảm 15% + trưng bày đầu kệ | 0.68 | 0.72
+   PRM-2026-GT-04m | Palmolive mùa hè 2026 – chiết khấu thêm NPP 3% | 0.5 | 0.5
+   PRM-2026-EC-03 | Sale 3.3 — Colgate voucher sàn | 0.49 | 0.53
+   PRM-2026-GT-05o | Ngừa Sâu Răng 225g – chiết khấu thêm NPP 2% Miền Bắc | 0.44 | 0.4
+   PRM-2026-GT-10r | Thưởng trưng bày tủ kính tạp hóa – Đông Nam Bộ | 0.24 | 0.22
+   PRM-2026-PH-09f | FPT Long Châu – Sensitive mua 2 giảm 12% | 0.16 | 0.17
+   PRM-2026-PH-02d | FPT Long Châu – Total chăm sóc nướu: trưng bày quầy dược sĩ | 0.13 | 0.12
+   PRM-2026-GT-08q | Bàn chải Kids – chiết khấu thêm mùa tựu trường 2026 | 0.08 | 0.07
+   PRM-2026-GT-03l | Hỗ trợ trưng bày Thảo Dược – Đông Nam Bộ | 0.05 | 0.05
+   PRM-2026-MT-04m | Co.opmart – Total mua 2 giảm 12% | 0.04 | 0.06
+   PRM-2026-MT-05o | WinMart – Bàn chải SlimSoft mua 2 giảm 15% | 0.01 | 0.05
+   PRM-2026-MT-06p | Central Retail – Plax trưng bày quầy riêng | 0.01 | 0.05
+   PRM-2026-GT-06p | Plax 250ml – giảm giá trực tiếp cho điểm lẻ (2026) | 0.01 | 0.05
+   PRM-2026-MT-05n | Lotte Mart – Palmolive mùa hè giảm 15% | 0 | 0.05
+   PRM-2026-MT-10q | MM Mega Market – MaxFresh mua thùng giảm 8% | 0 | 0.05
+   PRM-2026-MT-10r | Bách Hóa Xanh – Thảo Dược giảm 10% | 0 | 0.05
+   PRM-2026-MT-03l | AEON – Sensitive giảm 15% | 0 | 0.05
+   PRM-2026-PH-06e | Pharmacity – Bàn chải pin Colgate Total giảm 20% | 0 | 0.05
+   PRM-2026-GT-03k | Chiết khấu thêm NPP Ngừa Sâu Răng 100g – Miền Trung | 0 | 0.05
+-- S4: Gross-to-net và contribution margin theo kênh 2026 (T1–T11)
+   GT | 18.8 | 41.6
+   MT | 24.0 | 43.4
+   ECOM | 35.5 | 9.5
+   PHARMA | 15.0 | 56.5
+-- S4: Giá thực thu OW 100g Shopee ngày mega sale
+   2026-09-09 | 41756
+   2026-10-10 | 41756
+   2026-11-11 | 41756
+-- S4: Giá bán OW 100g tại Co.op theo tuần
+   2026-09-07 | 43300
+   2026-09-14 | 43300
+   2026-09-21 | 50900
+   2026-09-28 | 50900
+   2026-10-05 | 50900
+   2026-10-12 | 50900
+   2026-10-19 | 50900
+   2026-10-26 | 50900
+   2026-11-02 | 50900
+   2026-11-09 | 50900
+-- S5/S6: Kế hoạch theo phiên bản (nội địa)
+   KH 2025 | 1480
+   KH 2026 | 1595
+   KH 2027 sơ bộ | 1647.2
+-- Fallback: Doanh thu theo chuỗi MT 2026
+   Saigon Co.op (Co.opmart, Co.opXtra) | 93.9
+   WinMart / WinMart+ (Masan) | 85.8
+   Bách Hóa Xanh | 64
+   Central Retail (GO!, Tops Market) | 39.1
+   AEON Việt Nam | 32.6
+   Lotte Mart | 25
+   MM Mega Market | 17.8
+-- Fallback: Xuất khẩu theo affiliate, USD
+   Colgate-Palmolive (USA) | 2024 | 0.74
+   Colgate-Palmolive (USA) | 2025 | 8.96
+   Colgate-Palmolive (USA) | 2026 | 8.39
+   Colgate-Palmolive Australia | 2024 | 0.44
+   Colgate-Palmolive Australia | 2025 | 5.18
+   Colgate-Palmolive Australia | 2026 | 4.69
+   Colgate-Palmolive Brazil | 2024 | 0.56
+   Colgate-Palmolive Brazil | 2025 | 6.81
+   Colgate-Palmolive Brazil | 2026 | 6.23
+   Colgate-Palmolive Central America (Guatemala) | 2024 | 0.31
+   Colgate-Palmolive Central America (Guatemala) | 2025 | 3.95
+   Colgate-Palmolive Central America (Guatemala) | 2026 | 3.76
+   Colgate-Palmolive Chile | 2024 | 0.48
+   Colgate-Palmolive Chile | 2025 | 5.8
+   Colgate-Palmolive Chile | 2026 | 5.23
+   Colgate-Palmolive Japan | 2024 | 0.3
+   Colgate-Palmolive Japan | 2025 | 4.01
+   Colgate-Palmolive Japan | 2026 | 3.73
+   Colgate-Palmolive Mexico | 2024 | 0.4
+   Colgate-Palmolive Mexico | 2025 | 4.46
+   Colgate-Palmolive Mexico | 2026 | 4.19
+   Colgate-Palmolive Middle East (UAE) | 2024 | 0.39
+   Colgate-Palmolive Middle East (UAE) | 2025 | 4.6
+   Colgate-Palmolive Middle East (UAE) | 2026 | 4.22
+   Colgate-Palmolive Philippines | 2024 | 0.9
+   Colgate-Palmolive Philippines | 2025 | 9.82
+   Colgate-Palmolive Philippines | 2026 | 9.19
+   Colgate-Palmolive Uzbekistan | 2024 | 0.22
+   Colgate-Palmolive Uzbekistan | 2025 | 2.89
+   Colgate-Palmolive Uzbekistan | 2026 | 2.66
+-- Fallback: Utilization nhà máy theo tháng (capacity tính bằng subquery theo product_category)
+   2024-12-01 | Bàn chải | 78.2
+   2024-12-01 | Kem đánh răng | 92.6
+   2025-01-01 | Bàn chải | 67.7
+   2025-01-01 | Kem đánh răng | 75.9
+   2025-02-01 | Bàn chải | 77.1
+   2025-02-01 | Kem đánh răng | 54.0
+   2025-03-01 | Bàn chải | 78.2
+   2025-03-01 | Kem đánh răng | 80.3
+   2025-04-01 | Bàn chải | 67.8
+   2025-04-01 | Kem đánh răng | 83.0
+   2025-05-01 | Bàn chải | 85.4
+   2025-05-01 | Kem đánh răng | 70.3
+   2025-06-01 | Bàn chải | 81.3
+   2025-06-01 | Kem đánh răng | 72.1
+   2025-07-01 | Bàn chải | 77.2
+   2025-07-01 | Kem đánh răng | 78.6
+   2025-08-01 | Bàn chải | 79.3
+   2025-08-01 | Kem đánh răng | 87.8
+   2025-09-01 | Bàn chải | 79.3
+   2025-09-01 | Kem đánh răng | 83.6
+   2025-10-01 | Bàn chải | 80.1
+   2025-10-01 | Kem đánh răng | 82.9
+   2025-11-01 | Bàn chải | 79.4
+   2025-11-01 | Kem đánh răng | 82.7
+   2025-12-01 | Bàn chải | 83.8
+   2025-12-01 | Kem đánh răng | 83.7
+   2026-01-01 | Bàn chải | 87.0
+   2026-01-01 | Kem đánh răng | 94.5
+   2026-02-01 | Bàn chải | 53.8
+   2026-02-01 | Kem đánh răng | 66.3
+-- Fallback: Doanh thu theo ngành hàng × kênh 2026
+   Bàn chải | ECOM | 47
+   Bàn chải | GT | 183.9
+   Bàn chải | MT | 63.7
+   Bàn chải | PHARMA | 14.7
+   Chăm sóc cá nhân | ECOM | 10.6
+   Chăm sóc cá nhân | GT | 35.8
+   Chăm sóc cá nhân | MT | 16.4
+   Kem đánh răng | ECOM | 177.8
+   Kem đánh răng | GT | 569.1
+   Kem đánh răng | MT | 259.2
+   Kem đánh răng | PHARMA | 78.5
+   Nước súc miệng | ECOM | 18.3
+   Nước súc miệng | GT | 19.2
+   Nước súc miệng | MT | 19
+   Nước súc miệng | PHARMA | 25.6
+-- Fallback: Doanh thu Tết theo tet_phase (GT+MT)
+   2024 | Trước Tết | 80
+   2025 | Sau Tết | 52
+   2025 | Trước Tết | 122.8
+   2026 | Sau Tết | 56.5
+   2026 | Trước Tết | 197.6
+-- Fallback: Chuỗi nhà thuốc theo sub-brand 2026
+   Nhà thuốc An Khang | Total | 4.99
+   Nhà thuốc An Khang | Plax | 3.81
+   Nhà thuốc An Khang | Optic White | 3.5
+   Nhà thuốc An Khang | Sensitive | 3.36
+   Nhà thuốc An Khang | SlimSoft | 1.46
+   Nhà thuốc An Khang | 360° | 0.5
+   Nhà thuốc An Khang | Kids | 0.09
+   Nhà thuốc An Khang | Gum Health | 0.06
+   Nhà thuốc FPT Long Châu | Total | 18.32
+   Nhà thuốc FPT Long Châu | Plax | 14.09
+   Nhà thuốc FPT Long Châu | Optic White | 12.8
+   Nhà thuốc FPT Long Châu | Sensitive | 12.59
+   Nhà thuốc FPT Long Châu | SlimSoft | 5.32
+   Nhà thuốc FPT Long Châu | 360° | 1.83
+   Nhà thuốc FPT Long Châu | Kids | 0.34
+   Nhà thuốc FPT Long Châu | Gum Health | 0.24
+   Pharmacity | Total | 9.84
+   Pharmacity | Plax | 7.67
+   Pharmacity | Optic White | 7.05
+   Pharmacity | Sensitive | 6.75
+   Pharmacity | SlimSoft | 2.88
+   Pharmacity | 360° | 0.99
+   Pharmacity | Kids | 0.19
+   Pharmacity | Gum Health | 0.13
